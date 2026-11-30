@@ -1,0 +1,52 @@
+## Objective
+
+Review the available Markdown files downloaded from the code-business-reverse GitHub repository.
+
+Only selected files have been downloaded. The complete repository is not available, and cloning the entire repository is not permitted.
+
+## Tasks
+
+1. Read all available Markdown files.
+2. Recursively identify references to other files, templates, examples, procedures, agents and scripts.
+3. Verify whether each referenced file is available locally.
+4. Identify missing dependencies.
+5. Classify each missing dependency as:
+   - Mandatory
+   - Optional
+   - Not required for my use case
+   - Can be replaced with local configuration
+6. Identify instructions incompatible with GitHub Copilot in IntelliJ.
+7. Identify security concerns and unnecessary external integrations.
+8. Identify the minimum additional files I need to download manually.
+
+## Target technology
+
+- Apache Airflow
+- Apache Beam with Java
+- Google Cloud Dataflow
+- BigQuery
+- Google Cloud Storage
+
+## Expected output
+
+Generate a dependency-report.md containing:
+
+- Referencing file
+- Referenced file
+- Purpose of the reference
+- Availability
+- Mandatory or optional
+- Recommended action
+- Original GitHub path, if established
+
+Also generate an adaptation-plan.md describing how to make the available files self-contained for my use case.
+
+## Constraints
+
+- Do not modify the downloaded files.
+- Do not invent the contents of missing files.
+- Do not download files automatically.
+- Do not execute scripts.
+- Do not analyse office application code yet.
+- Do not publish or transfer any information externally.
+- Only recommend changes at this stage.
