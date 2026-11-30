@@ -1,0 +1,57 @@
+---
+description: Discover existing business functionalities from source code
+---
+
+# Business Function Discovery
+
+## Required references
+
+Read the following files before starting:
+
+- [Common rules](../../code-business-reverse/kit/RULES.md)
+- [Discovery procedure](../../code-business-reverse/kit/procedures/re-discover.md)
+
+Resolve relevant template references from:
+
+code-business-reverse/kit/templates/
+
+## Objective
+
+Reverse-engineer the selected Airflow DAG and its
+Apache Beam/Dataflow pipeline.
+
+## Instructions
+
+Follow the referenced rules and discovery procedure.
+
+Adapt the analysis for:
+
+- Apache Airflow
+- Apache Beam with Java
+- Google Cloud Dataflow
+- BigQuery
+- Google Cloud Storage
+
+Identify:
+
+- Business purpose
+- Business functionalities
+- Entry points
+- Execution flow
+- Input and output sources
+- Component dependencies
+- Source code evidence
+
+## Output
+
+Save documentation under business-analysis/.
+
+## Constraints
+
+- Do not modify application source code.
+- Do not execute production jobs or SQL queries.
+- Do not execute external scripts.
+- Do not commit or publish anything.
+- Report missing mandatory references.
+- Separate confirmed behavior from inferred intent.
+- Analyze only the requested scope.
