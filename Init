@@ -1,0 +1,47 @@
+---
+description: Initialize a business reverse engineering project
+argument-hint: "<project-name> <path-to-application-repo>"
+agent: agent
+---
+
+# Initialization
+
+Read the following files:
+
+- [Rules](../../code-business-reverse/kit/RULES.md)
+- [Initialization procedure](../../code-business-reverse/kit/procedures/re-init.md)
+
+Follow the initialization procedure.
+
+## Path configuration
+
+- Kit root: code-business-reverse/
+- Projects root: code-business-reverse/projects/
+
+## Arguments
+
+Use the arguments supplied after the prompt name.
+
+The first argument is the project name.
+The remaining argument is the target repository path.
+
+## Defaults
+
+- Output format: Markdown only
+- Wiki publishing: off
+- Database technology: BigQuery
+- SQL default schema: not applicable
+
+## Constraints
+
+- Do not modify application source code.
+- Write generated files only inside the projects root.
+- Do not modify existing OpenSpec files.
+- Do not execute DAGs or Dataflow pipelines.
+- Do not execute BigQuery queries.
+- Do not publish anything externally.
+- Verify mandatory file references.
+- Report missing dependencies and stop if required.
+
+Perform initialization only.
+Do not start discovery.
