@@ -44,6 +44,46 @@ Prefer verified information over unverified findings.
 
 Do not read unrelated component documentation.
 
+## Component-level diagram generation
+
+When the argument "all" is supplied:
+
+1. Read <OUT>/_run/plan.md.
+2. Identify all extracted or verified components.
+3. Locate their generated requirements documents.
+4. Skip components that have not been extracted.
+
+When "separate" is supplied:
+
+- Process each component independently.
+- Generate a separate high-level processing flow
+  for each component.
+- Generate a separate record lineage diagram
+  for each component.
+- Use the component's existing business rules,
+  requirements and verification reports.
+- Identify component-level input and output.
+- Show upstream and downstream dependencies
+  as external boundary nodes.
+- Do not merge components into a single diagram.
+- Consult source code only when existing
+  documentation is insufficient.
+- If record lineage is not applicable, explain
+  the reason instead of inventing a flow.
+
+## Output structure
+
+For each selected component, generate:
+
+<OUT>/diagrams/<component-id>/processing-flow.md
+<OUT>/diagrams/<component-id>/record-lineage.md
+
+When "combined" is supplied, generate a single
+end-to-end flow across the selected components.
+
+Default mode: separate.
+
+
 ## Task 1: High-level processing flow
 
 Generate a Mermaid flowchart showing:
