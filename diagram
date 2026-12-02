@@ -1,163 +1,118 @@
 ---
-description: Generate processing flow and record lineage
-argument-hint: "<component-id | all> [entity-name]"
+description: Generate component processing flows and record lineage
+argument-hint: "<component-id | folder-name | all> [entity-name]"
 agent: agent
 ---
+
+## Analysis directory
+
+Use business-analysis/ as the primary source
+of previously extracted information.
 
 ## Required references
 
 Read:
 
-- [Rules](../../code-business-reverse/kit/RULES.md)
+- business-analysis/pnl-dag-discovery.md
+- business-analysis/pnl-dag-plan.md
 
-## Project resolution
-
-Kit root: code-business-reverse/
-
-Read the active project from:
-code-business-reverse/projects/.active
-
-Resolve TARGET and OUT using project.md
-and the common rules.
+Use the plan to identify component IDs,
+dependencies and documentation paths.
 
 ## Arguments
 
-- component-id: Analyze the selected component.
-- all: Analyze all extracted components.
-- entity-name: Entity to trace for record lineage.
+- component-id: Select a specific component.
+- folder-name: Select all components in that folder.
+- all: Select all extracted components.
+- entity-name: Optional entity for record lineage.
+
+If entity-name is not provided, identify the
+primary business entity from the documentation.
 
 ## Information discovery
 
-Read the following existing artifacts:
+1. Locate the selected component documentation
+   recursively under business-analysis/.
+2. Read the extracted business rules.
+3. Read verification reports, if available.
+4. Identify input and output dependencies.
+5. Reuse existing source code references.
+6. Consult source code only when existing
+   documentation is insufficient or contradictory.
 
-- <OUT>/component-map.md
-- <OUT>/_run/plan.md
-- Relevant system-context documentation
-- Selected component requirements
-- Extracted business rules
-- Verification reports, if available
-
-Use plan.md to locate the generated documentation
-for the selected components.
-
-Prefer verified information over unverified findings.
-
-Do not read unrelated component documentation.
-
-## Component-level diagram generation
-
-When the argument "all" is supplied:
-
-1. Read <OUT>/_run/plan.md.
-2. Identify all extracted or verified components.
-3. Locate their generated requirements documents.
-4. Skip components that have not been extracted.
-
-When "separate" is supplied:
-
-- Process each component independently.
-- Generate a separate high-level processing flow
-  for each component.
-- Generate a separate record lineage diagram
-  for each component.
-- Use the component's existing business rules,
-  requirements and verification reports.
-- Identify component-level input and output.
-- Show upstream and downstream dependencies
-  as external boundary nodes.
-- Do not merge components into a single diagram.
-- Consult source code only when existing
-  documentation is insufficient.
-- If record lineage is not applicable, explain
-  the reason instead of inventing a flow.
-
-## Output structure
-
-For each selected component, generate:
-
-<OUT>/diagrams/<component-id>/processing-flow.md
-<OUT>/diagrams/<component-id>/record-lineage.md
-
-When "combined" is supplied, generate a single
-end-to-end flow across the selected components.
-
-Default mode: separate.
-
+Do not analyze unrelated components.
 
 ## Task 1: High-level processing flow
 
-Generate a Mermaid flowchart showing:
+For each selected component, generate a
+separate Mermaid flowchart showing:
 
-- Processing trigger and entry point
-- Input data sources
+- Entry point and trigger
+- Input data
 - Major processing stages
 - Business purpose of each stage
-- Important component dependencies
-- Filtering and validation stages
-- Branching and merging of processing flows
-- Aggregations
-- Final output destinations
+- Validation and filtering
+- Conditional branches
+- Dependencies
+- Output data and destination
 
-Use business-friendly names for processing stages.
-Include technical class names as supporting details.
+Use business-friendly stage names.
 
-Do not include every Java method or minor operation.
+Include technical references below the diagram.
+
+Keep the diagram concise and suitable for a demo.
 
 ## Task 2: Record lineage
 
-Trace the requested entity through the selected scope.
+For each selected component, generate a
+separate Mermaid flowchart showing:
 
-Identify:
-
-- Source entity and input data
+- Source record
 - Record identifiers and grouping keys
-- Processing stages affecting the record
+- Record transformations
 - Fields added, removed or modified
-- Filtering conditions
-- Data enrichment and joins
-- Grouping and aggregation
-- Output entity and destination
-- Possible points where records are dropped
+- Filters and rejection conditions
+- Enrichment and joins
+- Aggregation, where applicable
+- Final output record
 
-Generate a Mermaid flowchart.
+Include a stage-by-stage lineage table.
 
-Also provide a stage-by-stage lineage table
-and a small synthetic data example.
+Provide a small synthetic input/output example
+where supported by the extracted business rules.
 
-## Evidence and accuracy
+If the component does not process records,
+explain why record lineage is not applicable.
 
-- Reuse existing extracted documentation first.
-- Consult source code selectively when evidence
-  is missing, contradictory or unverified.
-- Include source code references for each stage.
+## Evidence requirements
+
+- Prefer verified component documentation.
 - Mark unverified information clearly.
+- Reference the supporting component documents.
+- Preserve original source code references.
+- Do not invent missing business rules.
 - Do not assume plan order is execution order.
-- Distinguish logical data dependencies from
-  runtime execution order.
-- Do not invent missing relationships.
-- Report gaps caused by unanalysed components.
+- Report missing information.
 
 ## Output
 
-Create:
+For every selected component, create:
 
-<OUT>/diagrams/<scope>/processing-flow.md
-<OUT>/diagrams/<scope>/record-lineage.md
+business-analysis/diagrams/<component-id>/
+    processing-flow.md
+    record-lineage.md
 
-Each document must contain:
+Generate diagrams independently for each component.
 
-- Mermaid diagram
-- Explanation of each stage
-- Source references
-- Verification status
-- Known gaps
+Do not combine multiple components into
+a single diagram.
 
 ## Constraints
 
+- Reuse existing analysis documentation.
+- Avoid full repository analysis.
 - Do not modify application source code.
-- Do not execute DAGs or Dataflow jobs.
-- Do not execute SQL queries.
-- Do not modify existing requirements.
-- Do not perform full repository discovery again.
-- Write documentation only under OUT.
-- Do not publish or transfer information externally.
+- Do not modify extracted component documents.
+- Do not execute DAGs or SQL queries.
+- Do not publish information externally.
+- Write only under business-analysis/diagrams/.
