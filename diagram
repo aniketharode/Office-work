@@ -1,0 +1,123 @@
+---
+description: Generate processing flow and record lineage
+argument-hint: "<component-id | all> [entity-name]"
+agent: agent
+---
+
+## Required references
+
+Read:
+
+- [Rules](../../code-business-reverse/kit/RULES.md)
+
+## Project resolution
+
+Kit root: code-business-reverse/
+
+Read the active project from:
+code-business-reverse/projects/.active
+
+Resolve TARGET and OUT using project.md
+and the common rules.
+
+## Arguments
+
+- component-id: Analyze the selected component.
+- all: Analyze all extracted components.
+- entity-name: Entity to trace for record lineage.
+
+## Information discovery
+
+Read the following existing artifacts:
+
+- <OUT>/component-map.md
+- <OUT>/_run/plan.md
+- Relevant system-context documentation
+- Selected component requirements
+- Extracted business rules
+- Verification reports, if available
+
+Use plan.md to locate the generated documentation
+for the selected components.
+
+Prefer verified information over unverified findings.
+
+Do not read unrelated component documentation.
+
+## Task 1: High-level processing flow
+
+Generate a Mermaid flowchart showing:
+
+- Processing trigger and entry point
+- Input data sources
+- Major processing stages
+- Business purpose of each stage
+- Important component dependencies
+- Filtering and validation stages
+- Branching and merging of processing flows
+- Aggregations
+- Final output destinations
+
+Use business-friendly names for processing stages.
+Include technical class names as supporting details.
+
+Do not include every Java method or minor operation.
+
+## Task 2: Record lineage
+
+Trace the requested entity through the selected scope.
+
+Identify:
+
+- Source entity and input data
+- Record identifiers and grouping keys
+- Processing stages affecting the record
+- Fields added, removed or modified
+- Filtering conditions
+- Data enrichment and joins
+- Grouping and aggregation
+- Output entity and destination
+- Possible points where records are dropped
+
+Generate a Mermaid flowchart.
+
+Also provide a stage-by-stage lineage table
+and a small synthetic data example.
+
+## Evidence and accuracy
+
+- Reuse existing extracted documentation first.
+- Consult source code selectively when evidence
+  is missing, contradictory or unverified.
+- Include source code references for each stage.
+- Mark unverified information clearly.
+- Do not assume plan order is execution order.
+- Distinguish logical data dependencies from
+  runtime execution order.
+- Do not invent missing relationships.
+- Report gaps caused by unanalysed components.
+
+## Output
+
+Create:
+
+<OUT>/diagrams/<scope>/processing-flow.md
+<OUT>/diagrams/<scope>/record-lineage.md
+
+Each document must contain:
+
+- Mermaid diagram
+- Explanation of each stage
+- Source references
+- Verification status
+- Known gaps
+
+## Constraints
+
+- Do not modify application source code.
+- Do not execute DAGs or Dataflow jobs.
+- Do not execute SQL queries.
+- Do not modify existing requirements.
+- Do not perform full repository discovery again.
+- Write documentation only under OUT.
+- Do not publish or transfer information externally.
