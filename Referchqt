@@ -1,0 +1,27 @@
+Use the investigate-codebase skill in TRACE mode and the beam-concepts skill.
+
+Read docs/analysis/business-flow-handoff.md.
+
+This document describes verified business functionality from another Java Apache Beam Dataflow repository.
+
+Your objective is to understand the current repository and determine how equivalent business functionality can fit into its existing architecture.
+
+Investigate:
+
+- Existing pipeline architecture.
+- Relevant business entities and domain models.
+- Relevant BigQuery queries.
+- Existing PCollections, PTransforms and DoFns.
+- Field-level data lineage.
+- Existing business rules and calculations.
+- Reusable components.
+- Existing design patterns and coding conventions.
+- Differences between the source and target implementations.
+
+For each business rule, identify whether it is already implemented, partially implemented or missing.
+
+Save the findings in docs/analysis/target-codebase-analysis.md.
+
+Support findings with source code references.
+
+Perform read-only source code investigation. Do not implement any functionality yet.
