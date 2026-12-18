@@ -4,7 +4,8 @@ import java.io.Serializable;
 import java.util.List;
 
 /**
- * Root value object for a single reconstructed_eod_ds_books.json document.
+ * Root value object for a feed document - shared envelope shape for every
+ * feedId we've seen (EOD_DS_BOOKS, PALACE_PNL_BOOKS, ...).
  */
 public record EodDsBooksFeed(
         String id,
