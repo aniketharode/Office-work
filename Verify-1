@@ -1,0 +1,14 @@
+Read all files under code-business-reverse/kit/.
+
+- Understand RULES.md, procedures and templates.
+- Recursively resolve all internal file references.
+- Identify missing mandatory dependencies.
+- Identify instructions incompatible with GitHub Copilot in IntelliJ.
+- Identify instructions specific to technologies other than Airflow, Apache Beam, Dataflow and BigQuery.
+- Identify security concerns.
+
+Generate business-analysis/setup-report.md.
+
+Do not modify any downloaded files or application code. Do not execute external scripts or publish anything.
+
+Report whether the available files are sufficient to begin business functionality discovery.

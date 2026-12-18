@@ -1,0 +1,111 @@
+Act as a senior Apache Beam, Java and Google Cloud Dataflow solution architect.
+
+## Business context
+
+The existing batch Dataflow pipeline:
+
+- Processes approximately 1,580 books, each containing around 100 deal IDs.
+- Derives assets for individual deals using four GCS reference datasets in fallback order:
+  1. Contract Static
+  2. Instrument
+  3. IRDS
+  4. Bond
+- Performs multiple filtering, transformation, aggregation and Combine operations.
+- Generates the final LIP files in GCS.
+- Currently takes approximately two hours to complete.
+
+## Problem statement
+
+After pipeline execution, we cannot easily determine:
+
+- At which processing stage a particular deal was filtered out.
+- The business condition responsible for filtering the deal.
+- Which reference dataset was used to derive the asset.
+- Why earlier reference lookups failed.
+- Which aggregation key a deal contributed to.
+- Whether the deal contributed to the final LIP output.
+
+Traditional record-level application logging is not preferred because of the high data volume, Dataflow logging limits and potential performance overhead.
+
+## Task 1: Understand the existing implementation
+
+Analyse the relevant source code and identify:
+
+1. The pipeline entry point and high-level processing flow.
+2. All relevant PTransforms and DoFns.
+3. All locations where deals can be filtered, dropped or excluded.
+4. The complete asset derivation and fallback lookup logic.
+5. All GroupByKey, CoGroupByKey and Combine operations relevant to deal processing.
+6. Locations where individual deal identifiers are lost during aggregation.
+7. The final LIP file generation and writing logic.
+8. Existing logging, metrics and audit mechanisms that can be reused.
+
+For every finding, provide the actual file path, class name, method name and relevant line numbers.
+
+## Task 2: Evaluate possible solutions
+
+Evaluate the following approaches against the existing implementation:
+
+- Structured application logging.
+- Apache Beam custom metrics.
+- Apache Beam additional outputs using TupleTag.
+- Record-level audit events written to BigQuery or GCS.
+- Deal-to-aggregation-key lineage mapping.
+- Configurable diagnostic tracking for selected books or deals.
+- Any other suitable Apache Beam or GCP-native approach.
+
+Compare them based on:
+
+- Record-level traceability.
+- Performance overhead.
+- Memory and shuffle overhead.
+- Storage and operational cost.
+- Implementation complexity.
+- Maintainability.
+- Retry and duplicate handling.
+- Ability to investigate historical pipeline executions.
+
+## Task 3: Recommend an architecture
+
+Based on the actual codebase, recommend an approach that allows users to trace the complete lifecycle of a deal using its book ID, deal ID and pipeline execution ID.
+
+The proposed solution must support:
+
+- Asset derivation source tracking.
+- Reference lookup success and failure reasons.
+- Deal filtering stage and reason.
+- Traceability before and after aggregation.
+- Final LIP output reconciliation.
+- Minimal impact on existing business logic and pipeline execution time.
+- Reusable audit components across multiple PTransforms.
+- Configurable audit levels.
+- Protection of sensitive financial data.
+
+## Expected deliverables
+
+Create the following analysis documents:
+
+- `docs/deal-audit/current-processing-flow.md`
+- `docs/deal-audit/filtering-analysis.md`
+- `docs/deal-audit/asset-derivation-analysis.md`
+- `docs/deal-audit/aggregation-lineage-analysis.md`
+- `docs/deal-audit/solution-options.md`
+- `docs/deal-audit/recommended-architecture.md`
+
+Include Mermaid diagrams wherever useful.
+
+## Constraints
+
+- Do not implement or modify application source code.
+- Do not change existing business logic.
+- Do not introduce synchronous external API calls for every deal.
+- Do not recommend storing complete deal objects unless absolutely necessary.
+- Do not collect all deal IDs inside CombineFn accumulators without evaluating the memory impact.
+- Do not assume processing stages or business rules that are not present in the code.
+- Clearly distinguish verified findings from assumptions.
+- Do not execute builds, tests, deployment commands or GCP commands.
+- Focus only on code relevant to the deal-to-asset-to-LIP processing flow.
+- Avoid repeatedly scanning unrelated parts of the repository.
+- Keep generated documentation concise and evidence-based.
+
+Perform analysis and architecture recommendations only. Implementation will be handled separately.

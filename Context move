@@ -1,0 +1,25 @@
+Based on our complete conversation, create a context handoff document at:
+
+docs/analysis/business-flow-handoff.md
+
+The purpose of this document is to implement equivalent business functionality in another Java Apache Beam Dataflow repository.
+
+Include:
+
+1. Original business requirements.
+2. Verified business rules and decision conditions.
+3. End-to-end processing flow.
+4. Upstream and downstream dependencies.
+5. Field-level data lineage.
+6. Calculations, filtering and transformation logic.
+7. Edge cases and exception scenarios.
+8. Answers to all relevant follow-up questions.
+9. Source code references supporting the findings.
+10. Expected behaviour and acceptance criteria.
+11. Unresolved questions and assumptions.
+
+Separate business behaviour from repository-specific implementation details.
+
+Preserve all important findings from our conversation. Do not include irrelevant discussion.
+
+Do not modify application source code.

@@ -1,0 +1,12 @@
+Use the investigate-codebase skill in TRACE mode and the beam-concepts skill.
+
+Business requirement:
+[Insert business requirement here]
+
+Discover how this business requirement is currently implemented in the existing Java Apache Beam pipeline.
+
+Trace the relevant business flow, data transformations, filtering conditions and PCollection dependencies.
+
+Provide source code references and explain the existing business behaviour.
+
+Perform focused, read-only analysis. Do not modify code, execute pipelines, run builds or access GCP resources.&#x20;
