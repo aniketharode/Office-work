@@ -1,12 +1,12 @@
-package com.example.beam.infra;
+package com.example.beam;
 
 import org.apache.beam.sdk.options.Description;
 import org.apache.beam.sdk.options.PipelineOptions;
 import org.apache.beam.sdk.options.Validation;
 
-public interface EodDsBooksPipelineOptions extends PipelineOptions {
+public interface PnlPipelineOptions extends PipelineOptions {
 
-    @Description("Path to the eod_ds_books feed JSON file, e.g. gs://bucket/reconstructed_eod_ds_books.json")
+    @Description("Path to the PNL feed JSON file (top-level JSON array), e.g. gs://bucket/dm_pnl.json")
     @Validation.Required
     String getInputPath();
 

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "0S9KM52GWVMZC",
+    "feedId": "PALACE_PNL_BOOKS",
+    "legalEntity": "0100",
+    "feedDatasets": [
+      {
+        "id": "0S9KQ9E1GVN01",
+        "valueDate": "2026-09-30",
+        "postingDate": "2026-09-30",
+        "dataset": {
+          "datasetIdentityKey": {
+            "valueDate": "2026-09-30",
+            "postingDate": "2026-09-30",
+            "id": "palace-pal-global-pnl-balancesheet-db-eod-v1"
+          },
+          "publisherGateways": [
+            {
+              "activeDirectoryGroupName": null,
+              "publisherGatewayCode": "palace_gcp-uk-bq-publisher_balancesheet_all_v3",
+              "publisherGatewayUri": "https://uat.api.cco.intranet.db.com/publishergateway/palace/palace_gcp-uk-bq-publisher_balancesheet_all_v3%22",
+              "applicationCode": "palace",
+              "publisherGatewayDescription": "palace_gcp-uk-bq-publisher_balancesheet_all_v3",
+              "gatewayUri": "/gateway/gcp-uk-bq-publisher",
+              "dataFormat": "tabular",
+              "publisherGatewayType": null,
+              "publisherGatewayStatus": "LIVE"
+            }
+          ],
+          "blocks": [
+            {
+              "uri": "https://uat.api.cco.intranet.db.com:443/dataset/palace/pal/pal.global/pal.pnl-balancesheet/snapshot/db.eod/v1/UNREADABLE_URI_SUFFIX",
+              "label": "40b6d098-757e-40d9-b5ef-16c348bc54eb",
+              "version": 1,
+              "locations": [
+                {
+                  "uri": "https://uat.api.cco.intranet.db.com:443/dataset/palace/pal/pal.global/pal.pnl-balancesheet/snapshot/db.eod/v1/UNREADABLE_URI_SUFFIX/1%22",
+                  "blockUri": "https://uat.api.cco.intranet.db.com:443/dataset/palace/pal/pal.global/pal.pnl-balancesheet/snapshot/db.eod/v1/UNREADABLE_URI_SUFFIX/1%22",
+                  "gateway": "gcp-uk-bq-publisher",
+                  "address": "pnl_datasourcing.pnl_balancesheet_intermediate_output",
+                  "checksums": {
+                    "grc_txc_non_period_calc": "UNREADABLE_CHECKSUM"
+                  },
+                  "checksumAddress": null,
+                  "dataVenueUri": "https://uat.api.cco.intranet.db.com:443/datavenue/pub/gcp-uk",
+                  "format": "na",
+                  "transport": "bq",
+                  "modelType": "non-relational",
+                  "gcpProjectId": "db-dev-90hk-mp-palace-acc",
+                  "dataIdentification": {
+                    "dataIdentificationColumns": {
+                      "snapshotContextColumnName": "snapshotContext",
+                      "datasetVersionColumnName": "NA",
+                      "blockInformation": null
+                    },
+                    "queryOptimisationParams": {
+                      "partitions": [
+                        {
+                          "indexInPartition": "0",
+                          "columnName": "snapshotContext",
+                          "columnValue": "2026-09-30"
+                        }
+                      ],
+                      "clusters": [
+                        {
+                          "indexInCluster": "0",
+                          "columnName": "blockId",
+                          "columnValue": "c0c61fbf-a3a9-4046-8ae1-6258d27c09c2"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "blockAttributes": [
+                {
+                  "attributeNamespace": "db",
+                  "code": "bookId",
+                  "values": [
+                    "2045162"
+                  ]
+                }
+              ],
+              "blockAnnotations": null,
+              "blockType": "full"
+            }
+          ],
+          "datasetAttributes": [
+            {
+              "attributeNamespace": "db",
+              "code": "bookId",
+              "values": [
+                "2045162"
+              ]
+            }
+          ],
+          "eventDateTime": "2026-11-09T11:00:00.000Z",
+          "eventId": "8c8298e8-d301-4ea1-904e-d02110499593"
+        },
+        "datasetId": "palace-pal-global-pnl-balancesheet-db-eod-v1",
+        "status": "NEW",
+        "legalEntity": "0100"
+      }
+    ]
+  }
+]

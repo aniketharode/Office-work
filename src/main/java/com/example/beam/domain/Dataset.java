@@ -7,6 +7,7 @@ public record Dataset(
         DatasetIdentityKey datasetIdentityKey,
         List<PublisherGateway> publisherGateways,
         List<Block> blocks,
+        List<BlockAttribute> datasetAttributes,
         String eventDateTime,
         String eventId
 ) implements Serializable {

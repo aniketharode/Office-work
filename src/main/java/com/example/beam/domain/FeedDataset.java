@@ -8,6 +8,7 @@ public record FeedDataset(
         String postingDate,
         Dataset dataset,
         String datasetId,
+        String status,
         String legalEntity
 ) implements Serializable {
 }

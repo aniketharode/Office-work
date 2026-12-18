@@ -10,11 +10,11 @@
     <packaging>jar</packaging>
 
     <properties>
-        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <beam.version>2.75.0</beam.version>
+        <beam.version>2.78.0</beam.version>
         <slf4j.version>1.7.36</slf4j.version>
-        <exec.mainClass>com.example.beam.infra.EodDsBooksPipelineMain</exec.mainClass>
+        <exec.mainClass>com.example.beam.PnlPipelineMain</exec.mainClass>
     </properties>
 
     <dependencies>

@@ -8,6 +8,8 @@ public record Block(
         String label,
         Integer version,
         List<Location> locations,
-        List<BlockAttribute> blockAttributes
+        List<BlockAttribute> blockAttributes,
+        Object blockAnnotations, // only ever observed as null; shape unknown
+        String blockType
 ) implements Serializable {
 }

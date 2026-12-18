@@ -74,7 +74,7 @@
   <properties>
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <exec.mainClass>com.example.beam.infra.EodDsBooksPipelineMain</exec.mainClass>
+    <exec.mainClass>com.example.beam.PnlPipelineMain</exec.mainClass>
     <slf4j.version>1.7.36</slf4j.version>
     <beam.version>2.75.0</beam.version>
   </properties>
