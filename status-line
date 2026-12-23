@@ -1,0 +1,57 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "node .claude/statusline.cjs",
+    "padding": 1
+  }
+}
+
+
+const fs = require("fs");
+const path = require("path");
+
+const data = JSON.parse(fs.readFileSync(0, "utf8"));
+
+const model = data.model?.display_name ?? "Unknown";
+const context = data.context_window?.used_percentage ?? null;
+const cost = data.cost?.total_cost_usd ?? null;
+
+const projectDir = data.workspace?.project_dir ?? process.cwd();
+const changesDir = path.join(projectDir, "openspec", "changes");
+
+console.log(
+    `${model} | ` +
+    `Context: ${context === null ? "N/A" : context + "%"} | ` +
+    `Cost: ${cost === null ? "N/A" : "$" + cost.toFixed(2)}`
+);
+
+if (fs.existsSync(changesDir)) {
+    const changes = fs.readdirSync(changesDir, {
+        withFileTypes: true
+    });
+
+    for (const change of changes) {
+        if (!change.isDirectory() || change.name === "archive") {
+            continue;
+        }
+
+        const tasksFile = path.join(
+            changesDir, change.name, "tasks.md"
+        );
+
+        if (!fs.existsSync(tasksFile)) continue;
+
+        const tasks = fs.readFileSync(tasksFile, "utf8");
+
+        const completed = 
+            (tasks.match(/^\s*-\s+\[x\]/gim) || []).length;
+
+        const pending =
+            (tasks.match(/^\s*-\s+\[ \]/gm) || []).length;
+
+        console.log(
+            `OpenSpec: ${change.name} | ` +
+            `Tasks: ${completed}/${completed + pending}`
+        );
+    }
+}
