@@ -1,0 +1,575 @@
+/opsx:explore
+
+# Objective
+
+Design a reusable GitHub Copilot Agent Skill named
+"beam-performance-analysis" for analyzing and optimizing
+Apache Beam Java batch pipelines running on Google Cloud
+Dataflow.
+
+The skill should identify performance bottlenecks,
+investigate root causes, recommend optimizations, and
+define strategies to verify performance improvements.
+
+The skill must be reusable across different Apache Beam
+Java projects.
+
+# Authoritative References
+
+Refer to the following official documentation.
+
+## Apache Beam
+
+1. Apache Beam Programming Guide
+https://beam.apache.org/documentation/programming-guide/
+
+2. Apache Beam Execution Model
+https://beam.apache.org/documentation/runtime/model/
+
+3. Apache Beam PTransform Style Guide
+https://beam.apache.org/contribute/ptransform-style-guide/
+
+4. Apache Beam Java Examples
+https://github.com/apache/beam/tree/master/examples/java
+
+5. Apache Beam Java SDK
+https://github.com/apache/beam/tree/master/sdks/java
+
+6. Apache Beam Agent Skills
+https://github.com/apache/beam/tree/master/.agent/skills
+
+## Google Cloud Dataflow
+
+7. Dataflow Pipeline Best Practices
+https://docs.cloud.google.com/dataflow/docs/guides/pipeline-best-practices
+
+8. Large Batch Pipeline Best Practices
+https://docs.cloud.google.com/dataflow/docs/guides/large-pipeline-best-practices
+
+9. Troubleshoot Slow or Stuck Batch Jobs
+https://docs.cloud.google.com/dataflow/docs/guides/troubleshoot-slow-batch-jobs
+
+10. Troubleshoot Batch Stragglers
+https://docs.cloud.google.com/dataflow/docs/guides/troubleshoot-batch-stragglers
+
+11. Dataflow Execution Details
+https://docs.cloud.google.com/dataflow/docs/concepts/execution-details
+
+12. Apache Beam I/O Connector Best Practices
+https://docs.cloud.google.com/dataflow/docs/guides/io-connector-best-practices
+
+13. Dataflow Cost Optimization
+https://docs.cloud.google.com/dataflow/docs/optimize-costs
+
+14. Write from Dataflow to BigQuery
+https://docs.cloud.google.com/dataflow/docs/guides/write-to-bigquery
+
+15. Use Cloud Monitoring for Dataflow
+https://docs.cloud.google.com/dataflow/docs/guides/using-cloud-monitoring
+
+16. Dataflow Job Metrics
+https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf
+
+17. Work with Dataflow Pipeline Logs
+https://docs.cloud.google.com/dataflow/docs/guides/logging
+
+Use official documentation as the primary source.
+
+Use Apache Beam source code and Java examples to understand
+implementation patterns, but do not blindly apply SDK
+internal implementation conventions to application code.
+
+If any reference cannot be accessed, explicitly report
+that limitation. Do not invent its contents.
+
+# Analysis Modes
+
+Design the skill to support three modes.
+
+## Mode 1: Static Code Analysis
+
+Analyze the Java source code and pipeline configuration
+without requiring runtime metrics.
+
+Identify:
+
+- Potential performance anti-patterns
+- Expensive transformations
+- Unnecessary processing
+- Inefficient data structures
+- Repeated external calls
+- Potential memory and serialization issues
+- Potential shuffle and aggregation problems
+
+Classify these findings as performance hypotheses
+unless the available evidence establishes the issue.
+
+## Mode 2: Runtime Performance Analysis
+
+Analyze available Dataflow runtime information:
+
+- Job execution graph
+- Stage execution details
+- Critical path
+- Worker progress
+- CPU utilization
+- Memory utilization
+- Throughput
+- Shuffle metrics
+- Input and output element counts
+- Autoscaling behavior
+- Worker configurations
+- Job logs
+- Worker logs
+- External system metrics
+
+Correlate runtime evidence with relevant Java classes,
+methods, PTransforms and DoFns.
+
+## Mode 3: Comparative Performance Analysis
+
+Compare two or more Dataflow job executions.
+
+Identify:
+
+- Performance improvements
+- Performance regressions
+- Changes in resource utilization
+- Changes in shuffle volume
+- Changes in throughput
+- Changes in execution cost
+
+Account for differences in data volume, data distribution,
+worker configuration, SDK version and pipeline options.
+
+# Performance Dimensions
+
+The skill must investigate the following categories.
+
+## 1. Pipeline Execution
+
+- Pipeline execution graph
+- Critical path
+- Stage duration
+- Transform fusion
+- Parallelism
+- Sequential dependencies
+- Unnecessary processing stages
+
+## 2. Aggregation
+
+- GroupByKey
+- Combine.perKey
+- Combine.globally
+- Custom CombineFn
+- Associative and commutative behavior
+- Accumulator size
+- Materialization of grouped values
+- Hot key fanout
+
+## 3. Data Distribution
+
+- Hot keys
+- Data skew
+- Key cardinality
+- Uneven partitioning
+- Stragglers
+- Key-based parallelism
+- Data amplification
+
+## 4. Join Strategies
+
+- Side inputs
+- CoGroupByKey
+- Join cardinality
+- Side input size
+- Repeated joins
+- Memory consumption
+- Shuffle overhead
+- Reference data reuse
+
+## 5. DoFn Performance
+
+- DoFn lifecycle
+- Setup and teardown
+- Resource initialization
+- Object creation
+- Repeated calculations
+- External API calls
+- Blocking operations
+- Serialization overhead
+- Retry behavior
+
+## 6. Memory and CPU
+
+- Large collections
+- Grouped value materialization
+- Excessive object allocation
+- Garbage collection
+- Memory pressure
+- CPU-intensive calculations
+- Shared resource contention
+- Worker resource utilization
+
+## 7. BigQuery
+
+- Query efficiency
+- Read methods
+- Write methods
+- FILE_LOADS
+- STORAGE_WRITE_API
+- BigQuery quotas
+- Slot contention
+- Unnecessary reads and writes
+
+## 8. Google Cloud Storage
+
+- Repeated file reads
+- File size distribution
+- Compression and splittability
+- Excessive small files
+- File processing parallelism
+- Write efficiency
+
+## 9. External Integrations
+
+- HTTP API calls
+- Database access
+- Connection reuse
+- Connection pooling
+- Request batching
+- Timeout configuration
+- Retry overhead
+- Rate limits
+
+## 10. Dataflow Configuration
+
+- Worker machine types
+- Minimum and maximum workers
+- Autoscaling
+- Dataflow Shuffle
+- SDK version
+- Runner configuration
+- Pipeline options
+- Resource quotas
+
+## 11. Observability
+
+- Apache Beam metrics
+- Counters
+- Distributions
+- Stage-level observability
+- Throughput monitoring
+- Excessive logging
+- Performance diagnostic information
+
+## 12. Cost Optimization
+
+- Worker utilization
+- Unnecessary resource consumption
+- Shuffle cost
+- Job execution cost
+- Cost versus throughput tradeoffs
+- Cost of retries and failed executions
+
+# Performance Rule Design
+
+For every identified performance guideline, define:
+
+1. Unique rule ID
+2. Rule title
+3. Performance category
+4. Problem description
+5. Official source URL and relevant section
+6. Applicable Apache Beam SDK versions
+7. Applicability conditions
+8. Exceptions
+9. Code-level indicators
+10. Required runtime evidence
+11. Diagnostic procedure
+12. Potential root causes
+13. Recommended optimization
+14. Compliant Java example where useful
+15. Non-compliant Java example where useful
+16. Performance tradeoffs
+17. Business correctness risks
+18. Confidence classification
+19. Benchmarking strategy
+20. Validation criteria
+
+Use rule identifiers such as:
+
+PERF-AGG-001
+PERF-JOIN-001
+PERF-SHUFFLE-001
+PERF-KEY-001
+PERF-CPU-001
+PERF-MEMORY-001
+PERF-IO-001
+PERF-FUSION-001
+
+# Diagnostic Methodology
+
+Design a structured investigation workflow.
+
+1. Understand the business purpose of the pipeline.
+2. Understand its input volume and data distribution.
+3. Identify pipeline entry points and transformations.
+4. Map logical Beam transforms to physical Dataflow stages.
+5. Identify the runtime critical path when available.
+6. Locate slow stages and stragglers.
+7. Correlate CPU, memory, throughput and shuffle metrics.
+8. Inspect relevant Java source code.
+9. Generate possible root cause hypotheses.
+10. Gather supporting and contradictory evidence.
+11. Prioritize potential bottlenecks.
+12. Recommend targeted optimizations.
+13. Define controlled performance experiments.
+14. Verify business correctness and performance improvements.
+
+Do not assume that each Java PTransform corresponds
+to exactly one Dataflow execution stage.
+
+Account for fusion, parallel execution and overlapping
+stage durations.
+
+Do not prioritize a stage solely because its execution
+duration is large. Determine its contribution to overall
+job runtime and processing cost.
+
+# Evidence and Confidence Classification
+
+Classify every finding into one of the following:
+
+CONFIRMED:
+Sufficient evidence establishes the performance issue.
+
+SUSPECTED:
+Available code or runtime evidence suggests a potential
+bottleneck, but further investigation is required.
+
+INSUFFICIENT_EVIDENCE:
+There is not enough information to reach a conclusion.
+
+NOT_APPLICABLE:
+The performance guideline does not apply to the current
+business or technical scenario.
+
+Never present a suspected bottleneck as a confirmed
+root cause.
+
+Do not invent performance measurements.
+
+Do not promise specific performance improvements
+without supporting benchmark results.
+
+# Performance Report
+
+Design a standard report containing:
+
+- Executive summary
+- Pipeline overview
+- Analysis mode
+- Available evidence
+- Missing evidence
+- Critical path analysis, when available
+- Performance findings
+- Root cause hypotheses
+- Prioritized recommendations
+- Business correctness risks
+- Benchmarking plan
+- Estimated implementation effort
+- References
+- Remaining questions
+
+For every finding, include:
+
+- Rule ID
+- Component
+- Source file and method
+- Runtime stage, where identified
+- Evidence
+- Confidence
+- Potential impact
+- Root cause
+- Recommended optimization
+- Tradeoffs
+- Validation method
+
+Prioritize recommendations based on evidence,
+expected impact, confidence, effort and correctness risk.
+
+# Benchmarking Strategy
+
+Every proposed optimization should include a method
+for evaluating its effectiveness.
+
+Compare:
+
+- Execution time
+- Throughput
+- CPU utilization
+- Memory utilization
+- Shuffle volume
+- Worker utilization
+- Job execution cost
+- Input and output record counts
+- Business output correctness
+
+Use representative datasets that preserve relevant
+data distribution and key skew.
+
+Where possible, change one performance-related
+variable per experiment.
+
+Do not extrapolate small-scale performance results
+linearly to production without validating the
+scaling behavior.
+
+# Skill Evaluation Strategy
+
+Design an independent evaluation suite containing
+Java source code examples and synthetic Dataflow metrics.
+
+Include scenarios covering:
+
+1. GroupByKey followed by combinable aggregation.
+2. GroupByKey where all grouped values are required.
+3. Small and appropriate side inputs.
+4. Large side inputs causing runtime memory pressure.
+5. Hot keys causing worker stragglers.
+6. Uniform key distribution without hot keys.
+7. CPU-intensive transformations.
+8. External API calls and I/O waits.
+9. Repeated resource initialization.
+10. BigQuery quota or slot limitations.
+11. Excessive shuffle operations.
+12. Transform fusion limiting parallelism.
+13. Slow stages outside the critical path.
+14. Missing runtime metrics.
+15. Healthy and efficient pipeline implementations.
+16. Optimization causing incorrect business output.
+17. Multiple competing root cause hypotheses.
+18. Performance regressions between comparable jobs.
+19. Jobs with different input distributions.
+20. Cases where increasing workers does not improve
+    throughput.
+
+Create expected evaluation results independently.
+
+Do not expose expected results to the reviewing agent
+during evaluation.
+
+Measure:
+
+- Correct bottleneck detection
+- Missed bottlenecks
+- False positives
+- Precision and recall
+- Root cause accuracy
+- Evidence quality
+- Correctness of recommendations
+- Correct handling of missing information
+- Unsupported performance claims
+- Unnecessary optimization recommendations
+
+Compare evaluations with and without the skill,
+using the same AI model and equivalent context.
+
+Where usage information is available, compare model
+calls, tool calls, token consumption and AI credits.
+
+# Token Consumption Management
+
+Optimize the skill for effective context management.
+
+- Keep SKILL.md concise.
+- Use progressive disclosure.
+- Maintain a lightweight rule index.
+- Store detailed guidelines in separate reference files.
+- Load only applicable reference files.
+- Reuse the existing repository knowledge base.
+- Reuse existing Beam best-practices documentation.
+- Reuse previous verified performance findings.
+- Avoid scanning unrelated modules.
+- Avoid repeatedly reading unchanged source files.
+- Avoid reproducing complete source files.
+- Persist findings and resumable investigation state.
+- Report only relevant and actionable recommendations.
+
+Do not duplicate knowledge already maintained in:
+
+- beam-code-review
+- architecture-review
+- beam-dataflow-best-practices
+- Existing application knowledge base
+
+# Proposed Folder Structure
+
+.github/skills/beam-performance-analysis/
+    SKILL.md
+    references/
+        rule-index.md
+        source-catalog.md
+        diagnostic-workflow.md
+        critical-path.md
+        fusion-and-parallelism.md
+        aggregation.md
+        shuffle.md
+        hot-keys-and-stragglers.md
+        joins-and-side-inputs.md
+        dofn-performance.md
+        cpu-and-memory.md
+        bigquery-performance.md
+        gcs-performance.md
+        external-io.md
+        worker-configuration.md
+        observability.md
+        cost-optimization.md
+        benchmarking.md
+    templates/
+        runtime-input.md
+        performance-report.md
+        benchmark-plan.md
+
+tests/skill-evals/beam-performance-analysis/
+    test-cases/
+    runtime-fixtures/
+    expected-results/
+    evaluation-rubric.md
+
+Keep evaluation fixtures and expected results outside
+the actual skill folder.
+
+# Execution Constraints
+
+- Do not modify application source code.
+- Do not run production Dataflow jobs.
+- Do not run gcloud commands.
+- Do not execute external scripts.
+- Do not install dependencies.
+- Do not recommend changing business behavior solely
+  to improve performance.
+- Do not perform speculative refactoring.
+- Respect company security and data handling policies.
+
+# Deliverables for Explore Mode
+
+Present:
+
+1. Skill objectives and responsibilities.
+2. Analysis modes.
+3. Proposed skill architecture.
+4. Performance rule catalog design.
+5. Diagnostic workflow.
+6. Required runtime inputs.
+7. Report templates.
+8. Evaluation strategy.
+9. Context management strategy.
+10. Limitations and open questions.
+11. Recommended implementation plan.
+
+Do not create or modify files yet.
+
+Remain in Explore Mode and present the complete
+design for review and approval.
