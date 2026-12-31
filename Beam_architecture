@@ -1,0 +1,15 @@
+Design a reusable GitHub Copilot Agent Skill named architecture-review for reviewing existing Java applications, with specialized guidance for Apache Beam batch pipelines running on Google Cloud Dataflow.
+
+Evaluate architecture, maintainability, extensibility, testability and business component separation.
+
+Explore package organization, modularity, feature-based versus layered organization, domain design, separation of business logic from frameworks, coupling and cohesion, dependency direction, cyclic dependencies, SOLID, design pattern applicability, DRY, KISS, YAGNI, separation of concerns, testability, change impact and pipeline orchestration.
+
+Evaluate layered, hexagonal, onion, modular and feature-based approaches without assuming any one architecture is universally superior.
+
+For Apache Beam, consider separation between pipeline orchestration, PTransform, DoFn, domain logic and external integrations.
+
+For every guideline define rule ID, problem, applicability, exceptions, compliant and non-compliant examples, required evidence, tradeoffs, severity, remediation and evaluation scenarios.
+
+Reuse existing business knowledge and Beam best-practices references. Avoid unnecessary abstractions and speculative refactoring. Design a token-efficient skill that loads only relevant reference documents.
+
+Present the proposed skill design and evaluation strategy. Do not create files or modify application code yet.
