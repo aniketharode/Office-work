@@ -1,0 +1,238 @@
+/opsx:explore
+
+# Objective
+
+Design a reusable GitHub Copilot Agent Skill called
+developer-learning-mentor.
+
+The purpose of this skill is to extract practical
+technical learning from AI-assisted software
+development activities.
+
+Whenever AI analyzes, designs, implements, reviews
+or refactors code, the skill should help the developer
+understand the concepts and decisions involved.
+
+The objective is to improve developer capability
+rather than simply depend on AI-generated code.
+
+# Supported Learning Categories
+
+1. Core Java
+2. Modern Java features
+3. Object-oriented programming
+4. SOLID principles
+5. Low-level design
+6. Design patterns
+7. Domain modeling
+8. Software architecture
+9. Apache Beam
+10. Google Cloud Dataflow
+11. GCP architecture and best practices
+12. Distributed systems
+13. Concurrency and performance
+14. Testing
+15. AI-assisted software engineering
+
+# Authoritative References
+
+Java:
+
+https://dev.java/learn/
+https://openjdk.org/jeps/0
+https://docs.oracle.com/en/java/
+
+Apache Beam:
+
+https://beam.apache.org/documentation/programming-guide/
+https://beam.apache.org/documentation/runtime/model/
+https://beam.apache.org/contribute/ptransform-style-guide/
+https://beam.apache.org/documentation/pipelines/test-your-pipeline/
+https://github.com/apache/beam/tree/master/examples/java
+
+Google Cloud:
+
+https://docs.cloud.google.com/architecture/framework
+https://docs.cloud.google.com/dataflow/docs/guides/pipeline-best-practices
+https://docs.cloud.google.com/dataflow/docs/guides/large-pipeline-best-practices
+https://docs.cloud.google.com/dataflow/docs/optimize-costs
+
+For design patterns, SOLID and LLD, use established
+software engineering references and applicable
+project architecture guidelines.
+
+Do not invent references or language features.
+Check the Java and Beam versions used by the project.
+Distinguish stable features from preview features.
+
+# Learning Extraction
+
+Analyze the completed development task, approved
+design, modified code, Git diff and available
+business knowledge.
+
+Identify the technical concepts actually used.
+
+For every learning topic, explain:
+
+1. Concept name.
+2. Category.
+3. Problem being solved.
+4. Where the concept appears in the implementation.
+5. Why this approach was selected.
+6. How the concept works.
+7. Advantages and disadvantages.
+8. Alternative approaches.
+9. When to use it.
+10. When not to use it.
+11. Common mistakes.
+12. Related concepts.
+13. Reusable example.
+14. Authoritative references.
+15. Interview relevance.
+
+Do not generate unrelated theoretical content.
+
+Distinguish between:
+
+- Concepts actually implemented.
+- Concepts considered but rejected.
+- Improvement opportunities.
+- Concepts requiring further study.
+
+Question AI-generated design decisions rather than
+assuming they are always correct.
+
+# Evaluation of Developer Understanding
+
+After extracting learning, evaluate the developer
+using the following levels.
+
+Level 1: Recall
+- Explain the concept in simple words.
+
+Level 2: Understanding
+- Explain why the concept was used.
+
+Level 3: Application
+- Apply the concept to another scenario.
+
+Level 4: Analysis
+- Compare alternative implementation approaches.
+
+Level 5: Design
+- Independently design a solution using the concept.
+
+Level 6: Critical evaluation
+- Identify incorrect AI-generated implementations
+  and propose justified improvements.
+
+Ask questions one at a time.
+
+Do not reveal the correct answer before the
+developer attempts the question.
+
+Evaluate answers based on correctness,
+reasoning, completeness and tradeoff awareness.
+
+Provide hints when necessary.
+
+Generate follow-up questions based on weaknesses.
+
+# Evaluation Types
+
+Support:
+
+- Conceptual questions
+- Code reading exercises
+- Bug identification
+- Code review exercises
+- Design pattern selection
+- LLD scenarios
+- Architecture decisions
+- Performance investigations
+- Apache Beam scenarios
+- GCP service selection
+- Interview questions
+
+# Learning Persistence
+
+Store learning in structured Markdown documents.
+
+Maintain:
+
+- Learning index
+- Concept notes
+- Task-specific learning summaries
+- Evaluation results
+- Weak areas
+- Revision questions
+- Learning progress
+
+Avoid duplicating previously documented concepts.
+
+When a concept already exists, add only new
+insights or examples.
+
+# Token Management
+
+Reuse existing repository knowledge.
+
+Focus on modified files and the relevant design.
+
+Avoid full repository scanning for every learning
+session.
+
+Limit extraction to the most valuable concepts.
+
+Use progressive disclosure to load only relevant
+learning materials.
+
+Separate learning activities from implementation
+sessions when appropriate.
+
+# Skill Evaluation
+
+Create independent evaluation scenarios to test
+whether the skill:
+
+- Extracts concepts actually present in code.
+- Correctly explains technical decisions.
+- Identifies incorrect AI-generated designs.
+- Avoids hallucinated learning topics.
+- Generates meaningful evaluation questions.
+- Evaluates developer responses accurately.
+- Adjusts difficulty according to understanding.
+- Avoids unnecessary theory and token consumption.
+
+Keep expected evaluation results separate from
+the evaluated skill.
+
+# Execution Constraints
+
+Do not modify application source code.
+
+Do not automatically refactor code.
+
+Do not execute installation scripts.
+
+Do not reproduce confidential business information
+in personal learning notes.
+
+# Deliverables
+
+Present:
+
+1. Skill design.
+2. Learning extraction workflow.
+3. Evaluation methodology.
+4. Learning document templates.
+5. Folder structure.
+6. Progress tracking mechanism.
+7. Skill evaluation scenarios.
+8. Token management strategy.
+9. Implementation plan.
+
+Remain in Explore Mode.
+
+Do not create files until the design is approved.
