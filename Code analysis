@@ -1,0 +1,29 @@
+Perform comprehensive reverse engineering of the existing repository using the codebase-discovery skill in code-only mode.
+
+Objective: Build a persistent, reusable knowledge base that future AI sessions can use without repeatedly analyzing the complete repository.
+
+Analyze:
+1. Project structure, modules and entry points.
+2. Application architecture and component responsibilities.
+3. End-to-end business workflows.
+4. Business rules, conditions and validation.
+5. Domain models and relationships.
+6. Data transformations, inputs and outputs.
+7. External integrations and dependencies.
+8. Exception handling and failure scenarios.
+9. Existing design patterns and conventions.
+10. Source code traceability.
+
+Execution strategy:
+- First discover the repository structure.
+- Divide the repository into logical business components.
+- Analyze one component at a time.
+- Persist findings after each component.
+- Maintain a coverage manifest and resumable analysis state.
+- Cite specific file paths, classes and methods.
+- Distinguish verified facts from assumptions.
+- Avoid duplicate documentation and unnecessary source code reproduction.
+
+Output: Store the knowledge under docs/knowledge/.
+Create a lightweight knowledge index for future sessions.
+Do not modify application source code, perform refactoring or execute installation scripts.
