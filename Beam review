@@ -1,0 +1,13 @@
+I want to design a reusable GitHub Copilot Agent Skill called beam-code-review for reviewing Apache Beam Java batch pipelines running on Google Cloud Dataflow.
+
+Explore and design the skill using the Apache Beam Programming Guide, PTransform Style Guide, Execution Model, official Java examples, Google Dataflow Pipeline Best Practices and Google Dataflow Large Batch Pipeline Best Practices.
+
+Investigate which guidelines apply to application development rather than Beam SDK development.
+
+The skill should detect correctness, performance, maintainability, serialization, distributed processing, testing and reliability issues.
+
+For every rule, define a unique rule ID, authoritative source, applicability, exceptions, compliant and non-compliant examples, severity criteria, evidence required to report a violation, and whether runtime metrics are necessary.
+
+Also design an evaluation strategy to test accuracy and false-positive rate. Optimize the skill for low token consumption using selective reference loading.
+
+Do not create files or modify implementation yet. First present the design for review.
