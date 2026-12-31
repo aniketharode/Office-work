@@ -1,0 +1,428 @@
+/opsx:explore
+
+# Objective
+
+Design a reusable GitHub Copilot Agent Skill named
+test-driven-development.
+
+The skill must establish a mandatory test-first
+development workflow for Java applications,
+including Apache Beam batch pipelines and
+Spring Boot applications.
+
+The objective is to implement correct, maintainable
+and testable software while minimizing unnecessary
+code generation and token consumption.
+
+# Authoritative References
+
+Test-Driven Development:
+
+https://martinfowler.com/bliki/TestDrivenDevelopment.html
+
+Existing TDD Agent Skill:
+
+https://github.com/obra/superpowers/tree/main/skills/test-driven-development
+
+JUnit:
+
+https://junit.org/
+
+Apache Beam Testing:
+
+https://beam.apache.org/documentation/pipelines/test-your-pipeline/
+
+Apache Beam PTransform Style Guide:
+
+https://beam.apache.org/contribute/ptransform-style-guide/
+
+Google Dataflow Best Practices:
+
+https://docs.cloud.google.com/dataflow/docs/guides/pipeline-best-practices
+
+Spring Boot Testing:
+
+https://docs.spring.io/spring-boot/reference/testing/index.html
+
+Use the references to establish testing practices.
+
+Do not blindly copy framework-specific instructions.
+Consider the project's Java version, testing
+frameworks and existing conventions.
+
+# Skill Integration
+
+Integrate with the existing skills:
+
+- codebase-discovery
+- knowledge-retrieval
+- business-flow-analysis
+- impact-analysis
+- architecture-review
+- beam-code-review
+- beam-performance-analysis
+- controlled-implementation
+- developer-learning-mentor
+
+Do not repeat analysis already performed by these
+skills unless the existing information is insufficient
+or outdated.
+
+# Mandatory Development Workflow
+
+Phase 1: Requirement Analysis
+
+Understand:
+
+- Business requirements
+- Acceptance criteria
+- Existing business behavior
+- Expected input and output
+- Business rules
+- Constraints
+- Edge cases
+- Failure scenarios
+
+Use the existing business knowledge base.
+
+Do not write production code during this phase.
+
+Phase 2: Impact Analysis
+
+Identify:
+
+- Affected components
+- Existing classes and methods
+- Existing tests
+- Dependencies
+- Business rules affected by the change
+- Existing functionality that must be preserved
+
+Define the approved implementation scope.
+
+Phase 3: Test Scenario Design
+
+Create a test scenario list covering:
+
+- Happy paths
+- Negative scenarios
+- Boundary conditions
+- Invalid inputs
+- Exception handling
+- Business rule variations
+- Regression scenarios
+
+Each test scenario must map to a business requirement
+or acceptance criterion.
+
+Generate expected results independently of the
+proposed implementation.
+
+Do not derive expected results by copying the
+production algorithm.
+
+Phase 4: RED
+
+Select the next small behavior to implement.
+
+Write an executable test before modifying
+production behavior.
+
+Run the relevant test.
+
+Verify that it fails for the expected reason.
+
+If the test fails because of an unrelated dependency,
+syntax error or environment issue, fix the test
+environment or report the blocker.
+
+If the test already passes, determine whether the
+behavior already exists or the assertion is insufficient.
+
+Do not deliberately weaken a valid test merely to
+make it fail.
+
+Do not proceed to production implementation until
+the RED phase has been verified or an explicit
+exception has been approved.
+
+Phase 5: GREEN
+
+Implement the minimum sufficient production code
+needed to satisfy the test.
+
+Follow:
+
+- SOLID where applicable
+- KISS
+- YAGNI
+- Existing architecture
+- Existing coding conventions
+- Apache Beam best practices
+
+Avoid speculative abstractions, unnecessary classes,
+unrelated refactoring and additional features.
+
+Execute the relevant test.
+
+Verify that the new behavior works and that relevant
+existing tests continue to pass.
+
+Do not modify correct test expectations just to
+make the implementation pass.
+
+Phase 6: REFACTOR
+
+Refactor only when justified.
+
+Consider:
+
+- Readability
+- Naming
+- Duplicate logic
+- Separation of concerns
+- Maintainability
+- Testability
+- Appropriate design patterns
+
+Preserve observable business behavior.
+
+Run relevant tests after refactoring.
+
+Phase 7: Repeat
+
+Repeat the RED-GREEN-REFACTOR cycle for the next
+unimplemented test scenario.
+
+Stop when the accepted requirements are satisfied.
+
+Phase 8: Review
+
+Use the existing code review and architecture
+review skills against the changed code.
+
+For Apache Beam, use beam-code-review.
+
+Resolve genuine findings within the approved scope.
+
+Do not perform uncontrolled refactoring.
+
+Phase 9: Learning Extraction
+
+Use the developer-learning-mentor skill to extract:
+
+- Java concepts
+- OOP and SOLID principles
+- LLD decisions
+- Design patterns
+- Testing techniques
+- Apache Beam concepts
+- Applicable GCP best practices
+
+# Apache Beam Testing Strategy
+
+For Apache Beam Java pipelines, support:
+
+1. Plain Java unit tests
+
+Use for independently testable domain logic,
+calculations, validation and business rules.
+
+2. DoFn and PTransform tests
+
+Use the appropriate Beam testing facilities,
+TestPipeline, Create and PAssert.
+
+Prefer observable transformation behavior over
+testing internal implementation details.
+
+3. Composite transform tests
+
+Verify interactions between related transforms.
+
+4. Pipeline integration tests
+
+Validate representative input and expected
+pipeline output without requiring production
+BigQuery or GCS datasets.
+
+5. Distributed correctness tests
+
+Consider:
+
+- Serialization
+- Associativity and commutativity
+- Retry safety
+- Idempotence
+- Duplicate records
+- Side input behavior
+- Multiple output collections
+
+6. Dataflow integration tests
+
+Identify behaviors that require runner-specific,
+scalability or external integration validation.
+
+Do not assume that passing DirectRunner tests
+proves production Dataflow performance.
+
+# Test Quality Guidelines
+
+Tests should be:
+
+- Deterministic
+- Independent
+- Readable
+- Behavior-focused
+- Traceable to requirements
+- Fast where practical
+- Maintainable
+
+Avoid:
+
+- Tests without meaningful assertions
+- Testing private implementation details unnecessarily
+- Excessive mocking
+- Duplicating implementation logic in tests
+- Hard-coded production credentials
+- Tests that depend on execution order unnecessarily
+- Tests that require live production resources
+- Updating expected results to hide defects
+
+# Existing Code and Refactoring
+
+For bug fixes, reproduce the defect using a failing
+regression test before fixing production code.
+
+For behavior-preserving refactoring, establish
+passing characterization or regression tests first.
+
+Do not require an artificial failing test for
+a refactoring that introduces no new behavior.
+
+Never delete existing user code or tests simply
+because a TDD sequence was not previously followed.
+
+# Test Execution Constraints
+
+Use the project's existing test framework and
+approved build commands.
+
+Prefer focused tests during individual TDD cycles.
+
+Run broader regression validation when appropriate.
+
+Do not run production Dataflow jobs.
+
+Do not install external dependencies without approval.
+
+If company restrictions prevent test execution,
+provide the required test command for manual execution
+and mark verification as pending.
+
+Never claim that tests passed without actual evidence.
+
+# TDD Progress Tracking
+
+Maintain a lightweight progress record containing:
+
+- Requirement ID
+- Test scenario ID
+- Test file
+- Expected behavior
+- RED verification result
+- GREEN verification result
+- REFACTOR verification result
+- Remaining work
+- Blockers
+
+Persist progress when switching Copilot sessions.
+
+# Token Management
+
+Reuse existing repository knowledge.
+
+Avoid scanning unrelated modules.
+
+Load only relevant skill references.
+
+Modify only the approved test and production files.
+
+Do not repeatedly reproduce complete files.
+
+Use small implementation increments.
+
+Avoid repeatedly running the complete build.
+
+Stop and report blockers after a configurable number
+of unsuccessful validation attempts.
+
+Do not skip meaningful validation simply to
+reduce token consumption.
+
+# Skill Evaluation
+
+Create independent evaluation scenarios that verify
+the skill follows the TDD workflow.
+
+Include:
+
+1. New business requirement.
+2. Bug fix requiring a regression test.
+3. Existing behavior that already satisfies a test.
+4. Test failing for an unrelated environment issue.
+5. Incorrect test expectations.
+6. Production code written before any tests.
+7. AI-generated code that fails a valid test.
+8. Behavior-preserving refactoring.
+9. Apache Beam PTransform implementation.
+10. Apache Beam aggregation logic.
+11. Side input and join testing.
+12. Multiple business rules.
+13. Restricted test execution environment.
+14. Unnecessary abstraction and over-engineering.
+15. Pressure to skip tests and implement directly.
+
+Verify the chronological order of test creation,
+test execution and production code changes.
+
+Do not rely only on the agent's claim that it
+followed TDD.
+
+Measure:
+
+- Test-first compliance
+- RED verification
+- GREEN verification
+- Regression test compliance
+- Requirement coverage
+- Test correctness
+- Unauthorized code changes
+- Unnecessary file modifications
+- Token consumption
+- False claims of successful validation
+
+Compare the agent's behavior with and without
+the TDD skill.
+
+# Deliverables
+
+Present:
+
+1. Skill responsibilities.
+2. TDD workflow.
+3. Integration with existing skills.
+4. Java testing guidelines.
+5. Apache Beam testing guidelines.
+6. Test scenario templates.
+7. TDD progress tracking template.
+8. Skill evaluation scenarios.
+9. Acceptance criteria.
+10. Token management strategy.
+11. Proposed folder structure.
+12. Implementation plan.
+
+Remain in Explore Mode.
+
+Do not create files or modify application code
+until the design is approved.
